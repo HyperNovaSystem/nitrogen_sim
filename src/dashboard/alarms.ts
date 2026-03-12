@@ -26,12 +26,23 @@ export function renderAlarms(container: HTMLElement, alarms: ActiveAlarm[]): voi
     const secs = Math.floor(alarm.timestamp % 60);
     const timeStr = `${mins}:${secs.toString().padStart(2, '0')}`;
 
-    el.innerHTML = `
-      <span class="alarm-time">${timeStr}</span>
-      <span class="alarm-severity ${alarm.severity}">${alarm.severity.toUpperCase()}</span>
-      <span class="alarm-message">${alarm.message}</span>
-      <span class="alarm-ack">${alarm.acknowledged ? 'ACK' : ''}</span>
-    `;
+    const timeSpan = document.createElement('span');
+    timeSpan.className = 'alarm-time';
+    timeSpan.textContent = timeStr;
+
+    const sevSpan = document.createElement('span');
+    sevSpan.className = `alarm-severity ${alarm.severity}`;
+    sevSpan.textContent = alarm.severity.toUpperCase();
+
+    const msgSpan = document.createElement('span');
+    msgSpan.className = 'alarm-message';
+    msgSpan.textContent = alarm.message;
+
+    const ackSpan = document.createElement('span');
+    ackSpan.className = 'alarm-ack';
+    ackSpan.textContent = alarm.acknowledged ? 'ACK' : '';
+
+    el.append(timeSpan, sevSpan, msgSpan, ackSpan);
     container.appendChild(el);
   }
 }

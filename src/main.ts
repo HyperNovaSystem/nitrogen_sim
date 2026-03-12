@@ -6,9 +6,9 @@
 
 import { createInitialState, type SystemState, tankLevel, kpaToPsi, kelvinToCelsius } from './simulation/models.js';
 import { stepPhysics } from './simulation/physics.js';
-import { drawGauge, getGaugeConfig, updateGaugeDisplay } from './dashboard/gauges.js';
+import { getGaugeConfig, updateGaugeDisplay } from './dashboard/gauges.js';
 import { drawSchematic } from './dashboard/schematic.js';
-import { TrendBuffer, SERIES } from './dashboard/trends.js';
+import { TrendBuffer } from './dashboard/trends.js';
 import { renderAlarms, formatAlarmTime } from './dashboard/alarms.js';
 
 // ─── State ───
@@ -129,6 +129,7 @@ $valveDischarge.addEventListener('input', () => {
 });
 
 $valveVent.addEventListener('input', () => {
+  if (state.eStop) return;
   state.valveVent.positionSetpoint = Number($valveVent.value);
   $valveVentVal.textContent = $valveVent.value + '%';
 });

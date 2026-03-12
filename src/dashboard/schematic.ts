@@ -33,7 +33,7 @@ export function drawSchematic(canvas: HTMLCanvasElement, state: SystemState): vo
   const hasFlow = state.pump.flowRate > 0.1;
 
   // ── Supply Tank ──
-  drawTank(ctx, 60, 60, 120, 200, 'Supply Dewar', tankLevel(state.supplyTank), state.supplyTank.pressureKpaG);
+  drawTank(ctx, 60, 60, 120, 200, 'Supply Dewar', tankLevel(state.supplyTank));
 
   // ── Supply Tank labels ──
   ctx.font = '10px monospace';
@@ -65,7 +65,7 @@ export function drawSchematic(canvas: HTMLCanvasElement, state: SystemState): vo
   drawPipe(ctx, 490, 160, 540, 160, hasFlow);
 
   // ── Receiver Tank ──
-  drawTank(ctx, 540, 60, 120, 200, 'Receiver', tankLevel(state.receiverTank), state.receiverTank.pressureKpaG);
+  drawTank(ctx, 540, 60, 120, 200, 'Receiver', tankLevel(state.receiverTank));
 
   // ── Receiver labels ──
   ctx.font = '10px monospace';
@@ -114,7 +114,7 @@ export function drawSchematic(canvas: HTMLCanvasElement, state: SystemState): vo
 function drawTank(
   ctx: CanvasRenderingContext2D,
   x: number, y: number, w: number, h: number,
-  label: string, level: number, pressureKpaG: number,
+  label: string, level: number,
 ): void {
   // Tank outline
   ctx.strokeStyle = COLORS.tankBorder;

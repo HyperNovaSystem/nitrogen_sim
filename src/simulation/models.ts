@@ -46,8 +46,9 @@ export function saturationPressureKpaG(tempK: number): number {
   const Tref = LN2.boilingPointK;
   const Pref = 101.325; // 1 atm in kPa abs
   const R = 8.314; // J/(mol·K)
-  const M = 28.014; // g/mol N2
-  const Hvap = LN2.heatOfVaporization * M; // J/mol
+  const M = 0.028014; // kg/mol N2
+  // LN2.heatOfVaporization is in kJ/kg; convert to J/mol for use with R
+  const Hvap = LN2.heatOfVaporization * 1000 * M; // J/mol
 
   const Pabs = Pref * Math.exp((Hvap / R) * (1 / Tref - 1 / tempK));
   return Math.max(0, Pabs - 101.325); // gauge pressure

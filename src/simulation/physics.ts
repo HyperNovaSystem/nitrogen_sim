@@ -187,7 +187,6 @@ function updateTankThermo(tank: TankState, dt: number, ambientK: number): void {
 // ─── Pump Dynamics ───
 
 const PUMP_RAMP_RATE = 25; // %/s speed ramp rate
-const PUMP_STARTUP_TIME = 3; // seconds
 
 function updatePump(state: SystemState, dt: number): void {
   const pump = state.pump;
