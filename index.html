@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LN2 Pumping System — Control Dashboard</title>
+  <link rel="stylesheet" href="/src/styles.css" />
+</head>
+<body>
+  <header id="header">
+    <h1>LN&#8322; Pumping System Control Dashboard</h1>
+    <div id="header-status">
+      <span id="sim-clock">T+00:00:00</span>
+      <span id="sim-rate">1x</span>
+      <button id="btn-pause">Pause</button>
+      <button id="btn-speed-down">&#9664;</button>
+      <button id="btn-speed-up">&#9654;</button>
+      <button id="btn-emergency" class="emergency">E-STOP</button>
+    </div>
+  </header>
+
+  <main id="dashboard">
+    <!-- P&ID Schematic -->
+    <section id="schematic-panel" class="panel">
+      <h2>Process Schematic</h2>
+      <canvas id="schematic-canvas" width="720" height="340"></canvas>
+    </section>
+
+    <!-- Gauges Row -->
+    <section id="gauges-panel" class="panel">
+      <h2>Process Variables</h2>
+      <div id="gauges-grid">
+        <div class="gauge-card" id="gauge-supply-pressure">
+          <div class="gauge-label">Supply Tank Pressure</div>
+          <canvas class="gauge-canvas" width="160" height="160"></canvas>
+          <div class="gauge-value">--</div>
+          <div class="gauge-unit">psig</div>
+        </div>
+        <div class="gauge-card" id="gauge-supply-level">
+          <div class="gauge-label">Supply Tank Level</div>
+          <canvas class="gauge-canvas" width="160" height="160"></canvas>
+          <div class="gauge-value">--</div>
+          <div class="gauge-unit">%</div>
+        </div>
+        <div class="gauge-card" id="gauge-supply-temp">
+          <div class="gauge-label">Supply Temperature</div>
+          <canvas class="gauge-canvas" width="160" height="160"></canvas>
+          <div class="gauge-value">--</div>
+          <div class="gauge-unit">&deg;C</div>
+        </div>
+        <div class="gauge-card" id="gauge-pump-flow">
+          <div class="gauge-label">Pump Flow Rate</div>
+          <canvas class="gauge-canvas" width="160" height="160"></canvas>
+          <div class="gauge-value">--</div>
+          <div class="gauge-unit">L/min</div>
+        </div>
+        <div class="gauge-card" id="gauge-pump-power">
+          <div class="gauge-label">Pump Power</div>
+          <canvas class="gauge-canvas" width="160" height="160"></canvas>
+          <div class="gauge-value">--</div>
+          <div class="gauge-unit">kW</div>
+        </div>
+        <div class="gauge-card" id="gauge-discharge-pressure">
+          <div class="gauge-label">Discharge Pressure</div>
+          <canvas class="gauge-canvas" width="160" height="160"></canvas>
+          <div class="gauge-value">--</div>
+          <div class="gauge-unit">psig</div>
+        </div>
+        <div class="gauge-card" id="gauge-recv-level">
+          <div class="gauge-label">Receiver Level</div>
+          <canvas class="gauge-canvas" width="160" height="160"></canvas>
+          <div class="gauge-value">--</div>
+          <div class="gauge-unit">%</div>
+        </div>
+        <div class="gauge-card" id="gauge-recv-temp">
+          <div class="gauge-label">Receiver Temperature</div>
+          <canvas class="gauge-canvas" width="160" height="160"></canvas>
+          <div class="gauge-value">--</div>
+          <div class="gauge-unit">&deg;C</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Controls -->
+    <section id="controls-panel" class="panel">
+      <h2>Controls</h2>
+      <div id="controls-grid">
+        <div class="control-group">
+          <h3>Transfer Pump P-101</h3>
+          <div class="control-row">
+            <label>Status:</label>
+            <span id="pump-status" class="status-off">OFF</span>
+          </div>
+          <div class="control-row">
+            <button id="btn-pump-start" class="btn-start">START</button>
+            <button id="btn-pump-stop" class="btn-stop">STOP</button>
+          </div>
+          <div class="control-row">
+            <label>Speed:</label>
+            <input id="pump-speed" type="range" min="0" max="100" value="75" />
+            <span id="pump-speed-val">75%</span>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <h3>Supply Valve V-101</h3>
+          <div class="control-row">
+            <label>Position:</label>
+            <input id="valve-supply" type="range" min="0" max="100" value="0" />
+            <span id="valve-supply-val">0%</span>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <h3>Discharge Valve V-102</h3>
+          <div class="control-row">
+            <label>Position:</label>
+            <input id="valve-discharge" type="range" min="0" max="100" value="0" />
+            <span id="valve-discharge-val">0%</span>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <h3>Vent Valve V-103</h3>
+          <div class="control-row">
+            <label>Position:</label>
+            <input id="valve-vent" type="range" min="0" max="100" value="0" />
+            <span id="valve-vent-val">0%</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trend Chart -->
+    <section id="trend-panel" class="panel">
+      <h2>Trends</h2>
+      <div id="trend-selector">
+        <label><input type="checkbox" value="supplyPressure" checked /> Supply Press.</label>
+        <label><input type="checkbox" value="dischargePressure" checked /> Disch. Press.</label>
+        <label><input type="checkbox" value="flowRate" checked /> Flow Rate</label>
+        <label><input type="checkbox" value="supplyLevel" /> Supply Level</label>
+        <label><input type="checkbox" value="receiverLevel" /> Recv. Level</label>
+        <label><input type="checkbox" value="supplyTemp" /> Supply Temp.</label>
+      </div>
+      <canvas id="trend-canvas" width="1100" height="240"></canvas>
+    </section>
+
+    <!-- Alarms -->
+    <section id="alarms-panel" class="panel">
+      <h2>Alarms &amp; Events</h2>
+      <div id="alarm-controls">
+        <button id="btn-ack-all">Acknowledge All</button>
+      </div>
+      <div id="alarm-list"></div>
+    </section>
+  </main>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
