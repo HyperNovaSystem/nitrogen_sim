@@ -1,2 +1,2 @@
-# nitrogen_sim
+# Nitrogen Pump
 Liquid-nitrogen pump sim
